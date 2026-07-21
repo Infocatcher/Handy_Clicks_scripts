@@ -6,6 +6,8 @@
 
 if(this.ut.isChromeDoc(item.ownerDocument))
 	return null;
+if(this.hc.editMode) // Detect links and images inside .contentEditable
+	this.hc.checkOtherTypes = true;
 if(item.ownerDocument.documentElement.namespaceURI == this.ut.XULNS)
 	for(var tb = item; tb; tb = tb.parentNode)
 		if(tb.namespaceURI == this.ut.XULNS && tb.localName == "textbox")
