@@ -2,7 +2,7 @@
 // Code for link-like types in Handy Clicks extension
 // Shows menu to copy link URI and/or text in various formats
 // (c) Infocatcher 2009-2026
-// version 0.1.5 - 2026-07-20
+// version 0.1.5.1 - 2026-07-24
 
 var _this = this;
 function _localize(sid) {
@@ -99,7 +99,7 @@ popup.copyStr = function(e) {
 	if(trg.hasAttribute("hc_html")) {
 		_this.ut.setClipboardData({
 			"text/unicode": tt,
-			"text/html":    tt
+			"text/html":    tt.replace(/\r\n?|\n\r?/g, "<br/>$&")
 		});
 		return;
 	}
